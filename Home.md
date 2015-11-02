@@ -1,2 +1,1 @@
-Welcome to the monitorSystem wiki!
-# testwiki
+####用Wiki编辑的文章太丑了
