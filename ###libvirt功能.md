@@ -1,7 +1,4 @@
 ###libvirt功能
-@(知识采撷)[学术,马克飞象]
-
-[TOC]
 
 #### 一. Libvirt 基本介绍
 　　Libvirt是管理虚拟机和其他虚拟化功能，比如存储管理，网络管理的软件集合。它包括一个API库，一个守护程序（libvirtd）和一个命令行工具（virsh）；libvirt本身构建于一种抽象的概念之上。它为受支持的虚拟机监控程序实现的常用功能提供通用的API。
@@ -30,7 +27,7 @@
 > `virConnectPtr` virConnectOpenAuth(<font>const char *name, virConnectAuthPtr auth, int flags</font>)
 
 	* 关闭连接
-	`virConnectClose`    当不再需要连接的时候，必须调用virConnectClose来断开连接
+	virConnectClose   当不再需要连接的时候，必须调用virConnectClose来断开连接
 2. 域API:
 域API用于虚拟机管理，包括创建，启动，停用，迁移，动态修改配置等。域可以指任何正在运行的虚拟机或者是可以用来启动虚拟机的配置。
 	* 有三个获取现有域的API，即
