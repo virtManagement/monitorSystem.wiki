@@ -25,6 +25,8 @@
 * 支持Python语言绑定(PyVMI)
 
 ## 五、Libvmi能实现的功能 [核心部分Features]
+
+
 * Volatility address space plugin enabled running Volatility on a live VM
 * Read and write arbitrary data from and to memory
 * Access memory using physical addresses, virtual addresses, or kernel symbols
@@ -33,6 +35,12 @@
 * Expose useful address translation functions through API functions to resolve kernel symbols to a virtual address or translate a kernel or user virtual address into a physical address
 * Pause/unpause the VM through an API function
 * Write your introspection code once and have it work across multiple virtualization platforms
+
+* **主要通过获取虚拟机的寄存器和内存数据来获取虚拟机的状态信息**
+	* 通过获取内存中进程数据结构链表获取系统中运行的进程列表
+	* 通过读取寄存器与内存数据，跟踪一个进程执行的系统调用过程，可以用于分析病毒的行为
+	* 通过注册指定内存区域，当内存区域发生读写操作时，产生内存事件，监听并处理此事件来获取指定内存区域的状况
+	
 
 ## 六、Libvmi核心API介绍
 ```c
