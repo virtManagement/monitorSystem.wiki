@@ -43,8 +43,70 @@
 	
 
 ## 六、Libvmi核心API介绍
+1. 核心数据结构
+
 ```c
+vmi_instance_t  //  Struct that holds instance information
+
+事件
+vmi_event_t  
+01794 /*---------------------------------------------------------
+01795  * Event management
+01796  */
+01797 
+01798 /* The types of events that can be requested of hypervisors with requisite
+01799  *  features.
+01800  */
+01801 typedef enum {
+01802     VMI_EVENT_INVALID,
+01803     VMI_EVENT_MEMORY,    /* Read/write/execute on a region of memory */
+01804     VMI_EVENT_REGISTER,  /* Read/write of a specific register */
+01805     VMI_EVENT_SINGLESTEP,/* Instructions being executed on a set of VCPUs */
+01806     VMI_EVENT_INTERRUPT  /* Interrupts being delivered */
+01807 } vmi_event_type_t;
+
+01971 struct vmi_event;
+01972 typedef struct vmi_event vmi_event_t;
+
+```
+
+2. 核心接口函数
+
+```c
+初始化vmi_instance_t接口的接口函数
 status_t vmi_init (vmi_instance_t *vmi, uint32_t flags, const char *name)
+......
+
+读写寄存器数据的接口
+status_t vmi_get_vcpureg (vmi_instance_t vmi, reg_t *value, registers_t reg, unsigned long vcpu)
+status_t vmi_set_vcpureg (vmi_instance_t vmi, reg_t value, registers_t reg, unsigned long vcpu)
+......
+
+读写内存数据的接口 【很多】
+vmi_read_32_va
+vmi_read_str_va
+vmi_read_addr_va
+......
+
+地址转换接口【很多 虚拟地址-物理地址-内核符号地址】
+addr_t vmi_translate_kv2p (vmi_instance_t vmi, addr_t vaddr)
+addr_t vmi_translate_uv2p (vmi_instance_t vmi, addr_t vaddr, vmi_pid_t pid)
+addr_t vmi_translate_ksym2v (vmi_instance_t vmi, const char *symbol)
+......
+
+获取vm基本信息的接口
+uint64_t vmi_get_memsize (vmi_instance_t vmi)
+unsigned int vmi_get_num_vcpus (vmi_instance_t vmi)
+os_t vmi_get_ostype (vmi_instance_t vmi)
+uint8_t vmi_get_address_width (vmi_instance_t vmi)
+......
+
+事件接口
+status_t vmi_register_event (vmi_instance_t vmi, vmi_event_t *event)
+vmi_event_t* vmi_get_mem_event (vmi_instance_t vmi, addr_t physical_address, vmi_memevent_granularity_t granularity)
+status_t vmi_events_listen (vmi_instance_t vmi, uint32_t timeout)
+......
+
 ```
 
 ## 七、Libvmi 相关网站
